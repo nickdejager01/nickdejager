@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating a p19 silencing suppressor vector in Nicotiana benthamiana | Nick de Jager</title>
+<meta name="description" content="Honours research, Stellenbosch University: sequence validation of a p19 expression vector and a 20-day comparison of p19 and p24 silencing suppressors using a UV-visible reporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f8f6; --ink:#12262b; --muted:#566a6d; --line:#d3ddd9;
+  --forest:#1d5b49; --uv:#7ad43c; --panel:#e9f0ec; --leaf:#0d1a14;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0f1a1c;--ink:#e6efeb;--muted:#9bb0ad;--line:#26393a;--forest:#7fcfa8;--panel:#15262a;}
+}
+:root[data-theme="dark"]{--paper:#0f1a1c;--ink:#e6efeb;--muted:#9bb0ad;--line:#26393a;--forest:#7fcfa8;--panel:#15262a;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.1875rem/1.65 var(--body)}
+a{color:var(--forest);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--uv);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.5rem}
+header.top{padding:1.25rem 0;font:500 .95rem var(--head)}
+header.top a{text-decoration:none}
+.hero{padding:2.5rem 0 2rem}
+.hero h1{font-size:clamp(2.1rem,5.2vw,4rem);font-weight:700;letter-spacing:-.02em;max-width:20ch}
+.hero .sub{max-width:44rem;color:var(--muted);font-size:1.25rem;margin:1.25rem 0 0}
+.byline{margin:1.5rem 0 0;font:500 1rem/1.5 var(--head)}
+.byline span{display:block;color:var(--muted);font-weight:400}
+.leafstrip{background:var(--leaf);margin:2rem 0 0}
+.leafstrip img{display:block;width:100%;max-width:60rem;margin:0 auto;height:auto}
+.leafstrip figcaption{max-width:60rem;margin:0 auto;padding:.9rem 1.5rem 1.2rem;color:#b9cdc4;font:.9rem/1.5 var(--head)}
+.layout{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem;padding-top:3rem;padding-bottom:5rem}
+nav.toc{position:sticky;top:1.5rem;align-self:start;font:500 .95rem/1.4 var(--head)}
+nav.toc ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc a{display:block;padding:.4rem 0 .4rem 1rem;color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--ink)}
+main{max-width:44rem}
+section{margin:0 0 3.5rem}
+h2{font-size:2rem;margin-bottom:1rem;letter-spacing:-.01em}
+h3{font-size:1.2rem;margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+.findings{margin:0 0 3.5rem;padding:1.4rem 1.6rem;background:var(--panel);border-left:5px solid var(--uv)}
+.findings p{margin:0 0 .8rem}
+.findings p:last-child{margin:0}
+figure{margin:2rem 0}
+figure.wide{margin-left:-6rem;margin-right:-6rem}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+figcaption{margin-top:.6rem;color:var(--muted);font:.92rem/1.5 var(--head)}
+table{border-collapse:collapse;width:100%;font:.95rem/1.4 var(--head);margin:1.2rem 0}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.download{display:inline-block;margin:.4rem 0 0;padding:.7rem 1.2rem;background:var(--forest);color:var(--paper);font:600 1rem var(--head);text-decoration:none;border-radius:4px}
+.refs{font-size:.98rem;line-height:1.55;padding-left:1.2rem}
+.refs li{margin-bottom:.6rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font:.92rem/1.5 var(--head)}
+@media (max-width:1100px){figure.wide{margin-left:0;margin-right:0}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0;padding-top:2rem}
+  nav.toc{position:static;margin-bottom:2rem}
+  nav.toc ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;border:0}
+  nav.toc a{padding:.2rem 0}
+  body{font-size:1.0625rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="https://github.com/">Nick de Jager</a></header>
+  <div class="hero">
+    <h1>Checking an unlabelled plasmid, then testing what it can do</h1>
+    <p class="sub">Honours research in plant biotechnology, Stellenbosch University. I sequenced a p19 silencing suppressor vector that arrived with no map, then compared p19 and p24 in <em>Nicotiana benthamiana</em> over 20 days using a UV-visible reporter.</p>
+    <p class="byline">Nick de Jager
+      <span>With Dr Dirk Jacobus Aldrich, Dr Rachelle Bester and Prof. Hans Jacob Maree</span>
+      <span>Department of Genetics, Stellenbosch University, and Citrus Research International</span></p>
+  </div>
+</div>
+
+<figure class="leafstrip">
+  <img src="figures/fig3-fluorescence-timecourse.png" alt="Rows of leaves photographed under UV light from day 3 to day 20, with green fluorescent patches that stay stable in the control and grow brighter then fade in the p19 treatments.">
+  <figcaption>Each leaf carries the reporter alone on the left and the reporter plus a suppressor on the right, photographed from day 3 to day 20 after infiltration. Rows: control, p19, p24, p19 + p24.</figcaption>
+</figure>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Sections">
+    <ul>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#vector">Result: the vector</a></li>
+      <li><a href="#expression">Result: expression</a></li>
+      <li><a href="#discussion">Discussion</a></li>
+      <li><a href="#limits">Limitations</a></li>
+      <li><a href="#refs">References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="findings">
+      <p>The vector is pCAMBIA1300 carrying p19 behind a duplicated CaMV 35S promoter, with a 35S terminator after it. Sanger and high-throughput sequencing agree.</p>
+      <p>p19, p24 and the two together all raised reporter fluorescence above the control. p19 acted earliest, from day 6.</p>
+      <p>From day 7 onward the three suppressor treatments did not differ significantly from each other at most time points, so p19 alone looks sufficient.</p>
+    </div>
+
+    <section id="summary">
+      <h2>Summary</h2>
+      <p>Transient gene expression in <em>N. benthamiana</em> gives plant researchers protein within days, but the plant’s post-transcriptional gene silencing (PTGS) shuts expression down. Viral suppressors such as p19 from tomato bushy stunt virus and p24 from grapevine leafroll-associated virus-2 counter this.</p>
+      <p>A collaborator supplied a vector thought to be pCAMBIA1300 carrying p19, with no map or sequence. This project had two aims: confirm what the vector actually is, and measure how well p19, p24 and the pair suppress silencing, using the UV-visible reporter eYGFPuv.</p>
+      <p><a class="download" href="thesis.pdf">Read the full thesis (PDF)</a></p>
+    </section>
+
+    <section id="background">
+      <h2>Background</h2>
+      <p>Agroinfiltration expresses a gene in a leaf within days, without the tissue culture and random insertion that come with stable transformation. <em>N. benthamiana</em> is the usual host: it is highly susceptible to <em>Agrobacterium</em>, and it matures in six to eight weeks.</p>
+      <p>The catch is PTGS. Foreign RNA is cut into short siRNAs, loaded into the RISC complex, and used to destroy matching messages. In <em>N. benthamiana</em> this response can begin two days after infiltration and peak around day five.</p>
+      <p>p19 forms a dimer that binds 21–22 nucleotide siRNA duplexes and keeps them out of RISC. p24 binds 21 and 24 nucleotide duplexes and is thought to act earlier in the pathway. Few studies have compared them, and their combination, quantitatively with a fluorescent reporter over a long period.</p>
+    </section>
+
+    <section id="methods">
+      <h2>Methods</h2>
+      <h3>Checking the vector</h3>
+      <p>I amplified the p19 open reading frame and the regions on either side, and sequenced them by Sanger sequencing at Stellenbosch’s Central Analytical Facility. The Sanger reads gave a 2.3 kb consensus, which I placed into the pCAMBIA1300 reference (AF234296.1) as a draft vector.</p>
+      <p>The whole plasmid was then sequenced on an Ion Torrent S5. Reads were trimmed (Trimmomatic), assembled (SPAdes), cleaned of <em>E. coli</em> contigs (Bowtie2, SAMtools), and mapped to the draft in Geneious Prime to produce a final consensus, annotated in Benchling and SnapGene.</p>
+      <h3>Testing the suppressors</h3>
+      <p>Four infiltration mixtures were made in <em>Agrobacterium</em> EHA105: the reporter pAXY0001:eYGFPuv alone, plus p19, plus p24, and plus both. Each mixture went into eight plants, three large leaves per plant. The left half of every leaf received the reporter alone and acted as that leaf’s own control.</p>
+      <p>Leaves were photographed under 365 nm light on ten days between day 3 and day 20. In Fiji I measured mean green-channel grey value in each patch, subtracted background, and divided right by left to give a relative fluorescence ratio. Because the data were not normal, I used Kruskal-Wallis tests with Bonferroni-adjusted pairwise Wilcoxon tests in R.</p>
+    </section>
+
+    <section id="vector">
+      <h2>Result: what the vector is</h2>
+      <p>Sanger sequencing confirmed the p19 open reading frame and revealed two regulatory elements nobody had documented: a duplicated CaMV 35S promoter upstream of p19 and a CaMV 35S polyadenylation terminator downstream.</p>
+      <p>The Ion Torrent run produced 5,607,598 raw reads, 3,193,943 of which passed trimming. De novo assembly gave 236 contigs, 201 of them <em>E. coli</em>, which left 35. Those contigs left gaps, so I mapped the filtered reads to the draft instead. 3,089,990 reads mapped, covering 99.99% of the reference at an average depth of 32,770X.</p>
+      <p>The final consensus is 10,458 bp. It differs from the draft by seven indels, none of which fall in a coding region.</p>
+      <table>
+        <tr><th>Check</th><th>Outcome</th></tr>
+        <tr><td>Backbone</td><td>pCAMBIA1300</td></tr>
+        <tr><td>Insert</td><td>TBSV p19 open reading frame, orientation confirmed</td></tr>
+        <tr><td>Regulatory elements</td><td>Duplicated CaMV 35S promoter; CaMV 35S terminator</td></tr>
+        <tr><td>Read mapping</td><td>99.99% coverage, 32,770X mean depth</td></tr>
+        <tr><td>Indels versus draft</td><td>Seven, none in coding regions</td></tr>
+      </table>
+      <figure class="wide">
+        <img src="figures/fig1-vector-validation.png" alt="Linear vector map showing the enhanced 35S promoter, p19 and 35S terminator, above an alignment of read-map, de novo and Sanger consensus sequences." loading="lazy">
+        <figcaption><strong>Figure 1.</strong> (A) Linear map from the read-map consensus: enhanced CaMV 35S promoter, TBSV p19 and the 35S polyA terminator. (B) How the de novo contigs and the Sanger consensus line up, including the gaps that the read mapping closed.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/fig2-vector-map.png" alt="Circular map of the 10,458 base pair pCAMBIA:p19 vector." loading="lazy">
+        <figcaption><strong>Figure 2.</strong> Annotated circular map of the validated pCAMBIA:p19 vector. The annotated GenBank and SnapGene files are a reusable reference for later cloning.</figcaption>
+      </figure>
+    </section>
+
+    <section id="expression">
+      <h2>Result: how well the suppressors work</h2>
+      <p>All three suppressor treatments produced brighter patches than the reporter alone. p19 was fastest: by day 6, treatments containing p19 were significantly above the control, while p24 alone was not yet. From day 7 onward all three active treatments were significantly above the control, and they did not differ significantly from one another at most later time points.</p>
+      <p>Fluorescence rose sharply in the p19 treatments from day 6 and declined after a peak in the middle of the monitoring period. p24 rose later and more modestly. By day 20, p19 and p19 + p24 were still significantly above the control, while p24 alone no longer was.</p>
+      <figure>
+        <img src="figures/fig4-mean-ratio.png" alt="Line chart of mean relative fluorescence ratio against days after infiltration for control, p19, p24 and p19 plus p24." loading="lazy">
+        <figcaption><strong>Figure 4.</strong> Mean relative fluorescence ratio (right patch ÷ left patch) over 20 days. The control stays near 1; the suppressor treatments climb above it.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/fig5-boxplots.png" alt="Boxplots of relative fluorescence ratio by treatment for each imaging day, with letters marking statistically similar groups." loading="lazy">
+        <figcaption><strong>Figure 5.</strong> Ratios by treatment at each time point. Treatments that share a letter above their boxes are not significantly different (Kruskal-Wallis, then Bonferroni-adjusted pairwise Wilcoxon tests, α = 0.05).</figcaption>
+      </figure>
+    </section>
+
+    <section id="discussion">
+      <h2>Discussion</h2>
+      <p>The duplicated 35S promoter probably explains why this vector works so well. Duplicated 35S enhancers have long been reported to boost transcription several-fold, and more p19 protein means more siRNA sequestered.</p>
+      <p>The early lead of p19 fits its mechanism. It captures siRNA duplexes directly, at the point when PTGS normally peaks, while p24 appears to act earlier in the pathway and had less effect on the early, local response. Combining them added little, which suggests overlapping action, so p19 alone seems sufficient and keeps the <em>Agrobacterium</em> load lower.</p>
+      <p>Most published assays stop at four to seven days. Following the leaves for 20 days showed that enhancement holds but fades, which matters for anyone who wants sustained expression.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limitations</h2>
+      <p>Eight plants per treatment is a small sample. Camera settings varied between photographs, so I could only use within-leaf ratios and not absolute brightness. Outlining patches in Fiji involved judgement. Fluorescence stands in for expression, and I did not check transcript levels by qRT-PCR. eYGFPuv is so bright that it can hide subtle differences.</p>
+      <p>Next steps would be to add HC-Pro, measure protein yield by ELISA or western blot, test other hosts, and resolve complex vectors with long-read sequencing.</p>
+    </section>
+
+    <section id="refs">
+      <h2>Selected references</h2>
+      <ol class="refs">
+        <li>Jay F, Brioudes F, Voinnet O (2023). A contemporary reassessment of the enhanced transient expression system based on the tombusviral silencing suppressor protein P19. <em>The Plant Journal</em> 113(1): 186–204.</li>
+        <li>Lakatos L, Szittya G, Silhavy D, Burgyán J (2004). Molecular mechanism of RNA silencing suppression mediated by p19 protein of tombusviruses. <em>The EMBO Journal</em> 23(4): 876–884.</li>
+        <li>Chiba M, et al. (2006). Diverse suppressors of RNA silencing enhance agroinfection by a viral replicon. <em>Virology</em> 346(1): 7–14.</li>
+        <li>Kay R, Chan A, Daly M, McPherson J (1987). Duplication of CaMV 35S promoter sequences creates a strong enhancer for plant genes. <em>Science</em> 236(4806): 1299–1302.</li>
+        <li>Yuan G, et al. (2021). Expanding the application of a UV-visible reporter for transient gene expression and stable transformation in plants. <em>Horticulture Research</em> 8: 234.</li>
+        <li>Leuzinger K, et al. (2013). Efficient agroinfiltration of plants for high-level transient expression of recombinant proteins. <em>JoVE</em> 77: 50521.</li>
+      </ol>
+      <p>The complete reference list is in the <a href="thesis.pdf">full thesis</a>.</p>
+      <h3>Acknowledgements</h3>
+      <p>Thanks to the Harry Crossley Foundation for personal funding, Citrus Research International for project funding, Stellenbosch University, my family and friends, and the bib steps for the coffee breaks.</p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap">Nick de Jager. Honours research, Department of Genetics, Stellenbosch University.</div></footer>
+</body>
+</html>
